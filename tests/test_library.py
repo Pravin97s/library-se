@@ -38,5 +38,20 @@ class TestLibrarySprint2(unittest.TestCase):
         self.assertFalse(self.lib.books["B1"]["borrowed"])
 
 
+class TestLibrarySprint3(unittest.TestCase):
+
+    def test_report_contains_header(self):
+        lib = Library()
+        lib.add_book("B1", "Python", "Guido")
+        report = lib.generate_report()
+        self.assertIn("ID | Title | Author | Status", report[0])
+
+    def test_report_contains_book(self):
+        lib = Library()
+        lib.add_book("B1", "Python", "Guido")
+        report = lib.generate_report()
+        self.assertTrue(len(report) > 1)
+
+
 if __name__ == "__main__":
     unittest.main()
